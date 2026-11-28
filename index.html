@@ -56,6 +56,7 @@ $voix.Speak("Je plaisante. Tout va bien. Bonne journée !")</pre>
 $voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
 $voix.Volume = 100
 $voix.Rate = 1
+try { $voix.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::Male) } catch { }
 
 $host.UI.RawUI.WindowTitle = "ALERTE SYSTEME"
 
@@ -91,22 +92,6 @@ Start-Sleep -Seconds 2
 Ecran "Red" "EVACUATION IMMEDIATE"
 $voix.Speak("Evacuation immédiate.")
 Start-Sleep -Seconds 2
-
-$host.UI.RawUI.BackgroundColor = "Black"
-$host.UI.RawUI.ForegroundColor = "Red"
-Clear-Host
-Write-Host ""
-Write-Host "             _.-^^---....,,--"
-Write-Host "         _--                  --_"
-Write-Host "        <                        >)"
-Write-Host "        |      BOMBE NUCLEAIRE    |"
-Write-Host "         \._                   _./"
-Write-Host "                  | |   |"
-Write-Host "               .-=||  | |=-."
-Write-Host "                  | ;  :|"
-Write-Host "         _____.,-#%&amp;$@%#&amp;#~,._____"
-$voix.Speak("Veuillez quitter le bâtiment calmement.")
-Start-Sleep -Seconds 3
 
 $voix.Speak("Explosion dans vingt secondes.")
 for ($s = 20; $s -ge 1; $s--) {
@@ -226,6 +211,103 @@ $host.UI.RawUI.BackgroundColor = "Black"
 $host.UI.RawUI.ForegroundColor = "Gray"
 Clear-Host</pre>
   <button onclick="copier('script3', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 4 : fausse mise à jour</h2>
+  <p class="duree">Environ 1 minute</p>
+  <pre id="script4">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$voix.Rate = 1
+
+$host.UI.RawUI.WindowTitle = "Mise à jour de Windows"
+$host.UI.RawUI.BackgroundColor = "DarkBlue"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host ""
+Write-Host "   Mise à jour de Windows en cours..."
+Write-Host "   N'éteignez pas votre ordinateur."
+Write-Host ""
+
+for ($p = 0; $p -le 100; $p += 5) {
+    $barre = "#" * ($p / 5)
+    $vide = "-" * (20 - ($p / 5))
+    Write-Host "   [$barre$vide] $p %"
+    Start-Sleep -Milliseconds 1500
+    if ($p -eq 60) {
+        Write-Host ""
+        Write-Host "   Installation de 4 237 mises à jour de biscuits..." -ForegroundColor Yellow
+        $voix.Speak("Installation de quatre mille mises à jour de biscuits.")
+    }
+}
+
+Clear-Host
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host ""
+Write-Host "   ##############################"
+Write-Host "   #   PRANK DE RARES  :)        #"
+Write-Host "   ##############################"
+Write-Host ""
+Write-Host "   Aucune mise à jour n'a été installée !"
+$voix.Speak("Prank de Rares ! Aucune mise à jour n'a été installée.")
+Start-Sleep -Seconds 4
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Gray"
+Clear-Host</pre>
+  <button onclick="copier('script4', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 5 : faux virus rigolo</h2>
+  <p class="duree">Environ 1 minute</p>
+  <pre id="script5">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$voix.Rate = 1
+
+$host.UI.RawUI.WindowTitle = "VIRUS DETECTE"
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Green"
+Clear-Host
+
+$voix.Speak("Attention. Un virus a été détecté.")
+$messages = @(
+    "Analyse du virus Cacahuete.exe...",
+    "Le virus mange tous vos biscuits...",
+    "Le virus danse sur votre clavier...",
+    "Le virus raconte des blagues nulles...",
+    "Le virus demande un câlin..."
+)
+foreach ($m in $messages) {
+    Write-Host "   $m"
+    [console]::Beep(900, 200)
+    Start-Sleep -Seconds 4
+}
+
+$host.UI.RawUI.BackgroundColor = "DarkRed"
+Clear-Host
+Write-Host ""
+Write-Host "   VIRUS DETECTE : Cacahuete.exe" -ForegroundColor White
+$voix.Speak("Alerte ! Le virus Cacahuète est dans votre ordinateur !")
+Start-Sleep -Seconds 4
+
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host ""
+Write-Host "   ##############################"
+Write-Host "   #   PRANK DE RARES  :)        #"
+Write-Host "   ##############################"
+Write-Host ""
+Write-Host "   Il n'y a aucun virus, c'était une blague !"
+$voix.Speak("Prank de Rares ! Il n'y a aucun virus.")
+Start-Sleep -Seconds 4
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Gray"
+Clear-Host</pre>
+  <button onclick="copier('script5', this)">Copier le script</button>
 </div>
 
 <p class="attention">Préviens toujours la personne après la blague, et ne lance ces pranks que sur un ordinateur dont tu as la permission.</p>
