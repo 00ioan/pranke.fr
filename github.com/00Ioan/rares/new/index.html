@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranks PowerShell - Rares</title>
+<style>
+  body { background: #0d1117; color: #e6edf3; font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+  h1 { text-align: center; color: #3fb950; }
+  .intro { text-align: center; max-width: 600px; margin: 0 auto 30px; }
+  .prank { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px; max-width: 800px; margin: 0 auto 25px; }
+  .prank h2 { margin-top: 0; color: #f85149; }
+  .duree { color: #8b949e; font-size: 14px; }
+  pre { background: #010409; padding: 15px; border-radius: 8px; overflow-x: auto; max-height: 250px; font-size: 13px; }
+  button { background: #238636; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-size: 16px; cursor: pointer; }
+  button:hover { background: #2ea043; }
+  .attention { text-align: center; color: #d29922; max-width: 600px; margin: 30px auto; }
+</style>
+</head>
+<body>
+
+<h1>Pranks PowerShell</h1>
+<p class="intro">Des pranks rigolos et inoffensifs. Ils ne touchent à aucun fichier et se terminent tout seuls. Ouvre Windows PowerShell, colle le script et appuie sur Entrée. Monte le volume avant !</p>
+
+<div class="prank">
+  <h2>Prank 1 : alerte biscuit</h2>
+  <p class="duree">Environ 30 secondes</p>
+  <pre id="script1">Add-Type -AssemblyName System.Speech
+Add-Type -AssemblyName System.Windows.Forms
+
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Rate = 1
+$voix.Volume = 100
+
+for ($i = 1; $i -le 3; $i++) {
+    $voix.Speak("Alerte, alerte, alerte !")
+}
+
+$voix.Speak("Un biscuit non identifié a été détecté dans votre ordinateur.")
+
+[System.Windows.Forms.MessageBox]::Show(
+    "Erreur critique : trop de biscuits détectés.`nVeuillez donner un biscuit à votre ordinateur pour continuer.",
+    "Windows - Alerte biscuit",
+    "OK",
+    "Warning"
+) | Out-Null
+
+$voix.Speak("Je plaisante. Tout va bien. Bonne journée !")</pre>
+  <button onclick="copier('script1', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 2 : alerte bombe</h2>
+  <p class="duree">Environ 1 minute</p>
+  <pre id="script2">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$voix.Rate = 1
+
+$host.UI.RawUI.WindowTitle = "ALERTE SYSTEME"
+
+function Ecran($fond, $texte, $couleurTexte = "White") {
+    $host.UI.RawUI.BackgroundColor = $fond
+    $host.UI.RawUI.ForegroundColor = $couleurTexte
+    Clear-Host
+    Write-Host ""
+    Write-Host ""
+    Write-Host "      $texte"
+    Write-Host ""
+}
+
+Ecran "DarkBlue" "Analyse du système en cours..."
+$voix.Speak("Analyse du système en cours.")
+Start-Sleep -Seconds 2
+Ecran "DarkYellow" "ATTENTION : activité suspecte détectée"
+$voix.Speak("Attention. Activité suspecte détectée.")
+Start-Sleep -Seconds 2
+
+for ($i = 1; $i -le 3; $i++) {
+    Ecran "DarkRed" "ALERTE ALERTE ALERTE"
+    $voix.Speak("Alerte, alerte, alerte !")
+    [console]::Beep(800, 300)
+    [console]::Beep(1000, 300)
+    Ecran "Black" "ALERTE ALERTE ALERTE" "Red"
+    Start-Sleep -Milliseconds 400
+}
+
+Ecran "DarkRed" "UNE BOMBE NUCLEAIRE A ETE DETECTEE"
+$voix.Speak("Une bombe nucléaire a été détectée.")
+Start-Sleep -Seconds 2
+Ecran "Red" "EVACUATION IMMEDIATE"
+$voix.Speak("Evacuation immédiate.")
+Start-Sleep -Seconds 2
+
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Red"
+Clear-Host
+Write-Host ""
+Write-Host "             _.-^^---....,,--"
+Write-Host "         _--                  --_"
+Write-Host "        <                        >)"
+Write-Host "        |      BOMBE NUCLEAIRE    |"
+Write-Host "         \._                   _./"
+Write-Host "                  | |   |"
+Write-Host "               .-=||  | |=-."
+Write-Host "                  | ;  :|"
+Write-Host "         _____.,-#%&amp;$@%#&amp;#~,._____"
+$voix.Speak("Veuillez quitter le bâtiment calmement.")
+Start-Sleep -Seconds 3
+
+$voix.Speak("Explosion dans vingt secondes.")
+for ($s = 20; $s -ge 1; $s--) {
+    if ($s % 2 -eq 0) { $fond = "DarkRed" } else { $fond = "Black" }
+    $host.UI.RawUI.BackgroundColor = $fond
+    $host.UI.RawUI.ForegroundColor = "White"
+    Clear-Host
+    Write-Host ""
+    Write-Host "      EXPLOSION DANS : $s secondes"
+    if ($s -le 10) { [console]::Beep(1200, 150) }
+    Start-Sleep -Milliseconds 800
+}
+
+$host.UI.RawUI.BackgroundColor = "White"
+Clear-Host
+Start-Sleep -Seconds 2
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host ""
+Write-Host "   ##############################"
+Write-Host "   #                            #"
+Write-Host "   #   PRANK DE RARES  :)        #"
+Write-Host "   #                            #"
+Write-Host "   ##############################"
+Write-Host ""
+Write-Host "   Tout va bien, rien n'a été touché !"
+$voix.Speak("Prank de Rares ! Tout va bien.")
+
+Start-Sleep -Seconds 4
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Gray"
+Clear-Host</pre>
+  <button onclick="copier('script2', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 3 : faux piratage</h2>
+  <p class="duree">Environ 1 minute. Change la ligne $fauxMotDePasse par un faux mot de passe, jamais un vrai.</p>
+  <pre id="script3">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$voix.Rate = 1
+
+$host.UI.RawUI.WindowTitle = "ALERTE PIRATAGE"
+
+$fauxMotDePasse = "23"
+
+function Ecran($fond, $texte, $couleurTexte = "White") {
+    $host.UI.RawUI.BackgroundColor = $fond
+    $host.UI.RawUI.ForegroundColor = $couleurTexte
+    Clear-Host
+    Write-Host ""
+    Write-Host ""
+    Write-Host "      $texte"
+    Write-Host ""
+}
+
+Ecran "Black" "Connexion suspecte détectée..." "Green"
+$voix.Speak("Connexion suspecte détectée.")
+Start-Sleep -Seconds 2
+Ecran "Black" "Un pirate essaie d'entrer dans votre ordinateur..." "Green"
+$voix.Speak("Un pirate essaie d'entrer dans votre ordinateur.")
+Start-Sleep -Seconds 2
+
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Green"
+Clear-Host
+Write-Host ""
+Write-Host "   Recherche du mot de passe..."
+foreach ($essai in @("0000", "1234", "azerty", "motdepasse", "admin")) {
+    Write-Host "   Essai : $essai ... échec"
+    Start-Sleep -Milliseconds 1200
+}
+Write-Host ""
+Write-Host "   Essai : $fauxMotDePasse ... SUCCES !" -ForegroundColor Red
+$voix.Speak("Mot de passe trouvé.")
+Start-Sleep -Seconds 2
+
+for ($i = 1; $i -le 3; $i++) {
+    Ecran "DarkRed" "VOUS AVEZ ETE PIRATE"
+    $voix.Speak("Alerte ! Vous avez été piraté !")
+    [console]::Beep(800, 300)
+    [console]::Beep(1000, 300)
+    Ecran "Black" "VOUS AVEZ ETE PIRATE" "Red"
+    Start-Sleep -Milliseconds 300
+}
+
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Red"
+Clear-Host
+Write-Host ""
+Write-Host "         PIRATE DETECTE" -ForegroundColor Yellow
+Write-Host ""
+Write-Host "   Ton mot de passe est : $fauxMotDePasse" -ForegroundColor White
+$voix.Speak("Voici ton mot de passe : $fauxMotDePasse. C'est bien ton ancien mot de passe, non ?")
+Start-Sleep -Seconds 4
+
+$host.UI.RawUI.BackgroundColor = "White"
+Clear-Host
+Start-Sleep -Seconds 1
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host ""
+Write-Host "   ##############################"
+Write-Host "   #                            #"
+Write-Host "   #   PRANK DE RARES  :)        #"
+Write-Host "   #                            #"
+Write-Host "   ##############################"
+Write-Host ""
+Write-Host "   Tout va bien, personne ne t'a pirate !"
+$voix.Speak("Prank de Rares ! Personne ne t'a piraté.")
+
+Start-Sleep -Seconds 4
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "Gray"
+Clear-Host</pre>
+  <button onclick="copier('script3', this)">Copier le script</button>
+</div>
+
+<p class="attention">Préviens toujours la personne après la blague, et ne lance ces pranks que sur un ordinateur dont tu as la permission.</p>
+
+<script>
+function copier(id, bouton) {
+  var texte = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(texte).then(function() {
+    bouton.innerText = "Copié !";
+    setTimeout(function() { bouton.innerText = "Copier le script"; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
