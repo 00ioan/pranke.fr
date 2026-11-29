@@ -684,3 +684,395 @@ function copier(id, bouton) {
 
 </body>
 </html> 
+<div class="prank">
+  <h2>Prank 16 : le perroquet</h2>
+  <p class="duree">Environ 30 secondes</p>
+  <pre id="script16">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   Un perroquet est entré dans ton ordinateur."
+foreach ($m in @("Coco veut un biscuit", "Coco veut un biscuit", "Bonjour bonjour bonjour", "Coco est le plus beau")) {
+    Write-Host "   $m"
+    $voix.Speak($m)
+}
+$host.UI.RawUI.BackgroundColor = "DarkBlue"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script16', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 17 : le robot cuisinier</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script17">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$voix.Rate = -1
+$host.UI.RawUI.BackgroundColor = "DarkYellow"
+Clear-Host
+Write-Host "   ROBOT CUISINIER 5000"
+$voix.Speak("Bonjour. Je prépare une pizza aux chaussettes.")
+foreach ($m in @("Ajout de 3 chaussettes...", "Ajout de beaucoup de fromage...", "Ajout d'une pincée de pluie...")) {
+    Write-Host "   $m"
+    [console]::Beep(600, 200)
+    Start-Sleep -Seconds 3
+}
+$voix.Speak("La pizza est prête. Bon appétit.")
+$voix.Rate = 1
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)  Il n'y a pas de pizza."
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script17', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 18 : la vache</h2>
+  <p class="duree">Environ 30 secondes</p>
+  <pre id="script18">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$voix.Rate = -3
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   Une vache est dans ton ordinateur."
+for ($i = 1; $i -le 3; $i++) {
+    Write-Host "   Meuuuuh !"
+    $voix.Speak("Meuuuuh")
+}
+$voix.Speak("Je suis une vache. Je mange ton clavier.")
+$voix.Rate = 1
+$host.UI.RawUI.BackgroundColor = "DarkBlue"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script18', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 19 : le sous-marin</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script19">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkBlue"
+$host.UI.RawUI.ForegroundColor = "Cyan"
+Clear-Host
+Write-Host "   SOUS-MARIN : plongée en cours..."
+$voix.Speak("Capitaine, nous plongeons.")
+for ($p = 10; $p -le 100; $p += 10) {
+    Write-Host "   Profondeur : $p mètres"
+    [console]::Beep(500, 300)
+    Start-Sleep -Seconds 1
+}
+$voix.Speak("Capitaine, il y a un poisson qui nous regarde.")
+Start-Sleep -Seconds 2
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script19', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 20 : le concours de pizza</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script20">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkRed"
+Clear-Host
+Write-Host "   CONCOURS DE PIZZA - RESULTATS"
+$voix.Speak("Résultats du grand concours de pizza.")
+foreach ($m in @("3e place : la pizza ananas", "2e place : la pizza chocolat", "1ère place : la pizza invisible")) {
+    Write-Host "   $m"
+    $voix.Speak($m)
+    Start-Sleep -Seconds 1
+}
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script20', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 21 : le GPS perdu</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script21">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkGray"
+Clear-Host
+Write-Host "   GPS : calcul de l'itinéraire..."
+foreach ($m in @("Tournez à gauche dans la salade", "Faites demi-tour devant le dragon", "Vous êtes arrivé sur la Lune", "Recalcul de l'itinéraire")) {
+    Write-Host "   $m"
+    $voix.Speak($m)
+    Start-Sleep -Seconds 1
+}
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script21', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 22 : le pingouin en vacances</h2>
+  <p class="duree">Environ 30 secondes</p>
+  <pre id="script22">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "Cyan"
+$host.UI.RawUI.ForegroundColor = "Black"
+Clear-Host
+Write-Host "   Un pingouin est en vacances dans ton PC."
+$voix.Speak("Salut. Je suis un pingouin en vacances.")
+foreach ($m in @("Il fait trop chaud ici", "Je veux une glace", "Où est la banquise ?")) {
+    Write-Host "   $m"
+    $voix.Speak($m)
+}
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script22', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 23 : le DJ</h2>
+  <p class="duree">Environ 30 secondes</p>
+  <pre id="script23">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$couleurs = @("DarkRed", "DarkBlue", "DarkMagenta", "DarkCyan")
+$voix.Speak("Mesdames et messieurs, le DJ Biscuit est dans la place.")
+for ($i = 0; $i -lt 16; $i++) {
+    $host.UI.RawUI.BackgroundColor = $couleurs[$i % 4]
+    Clear-Host
+    Write-Host "   DJ BISCUIT - boum boum boum"
+    [console]::Beep(300 + (($i % 4) * 150), 200)
+    Start-Sleep -Milliseconds 300
+}
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script23', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 24 : la course d'escargots</h2>
+  <p class="duree">Environ 1 minute</p>
+  <pre id="script24">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkYellow"
+Clear-Host
+$voix.Speak("Bienvenue à la grande course d'escargots.")
+for ($p = 0; $p -le 20; $p++) {
+    Clear-Host
+    Write-Host "   COURSE D'ESCARGOTS"
+    Write-Host "   Gaston : " ("-" * $p) "@"
+    Write-Host "   Josette : " ("-" * [math]::Floor($p / 2)) "@"
+    Start-Sleep -Milliseconds 1500
+}
+$voix.Speak("Gaston a gagné avec trois mois d'avance.")
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script24', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 25 : le magicien</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script25">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkMagenta"
+Clear-Host
+Write-Host "   LE GRAND MAGICIEN"
+$voix.Speak("Regardez bien. Je vais faire disparaître votre écran.")
+Start-Sleep -Seconds 1
+foreach ($m in @("Abracadabra", "Poussière de licorne", "Pschitt")) {
+    Write-Host "   $m"
+    $voix.Speak($m)
+}
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)  L'écran est revenu !"
+$voix.Speak("Prank de Rares ! Ta, da !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script25', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 26 : le réveil</h2>
+  <p class="duree">Environ 30 secondes</p>
+  <pre id="script26">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkRed"
+Clear-Host
+Write-Host "   RIIING ! Il est l'heure de se réveiller !"
+for ($i = 1; $i -le 6; $i++) {
+    [console]::Beep(1000, 200)
+    [console]::Beep(1400, 200)
+}
+$voix.Speak("Debout ! Il est l'heure de manger des céréales !")
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script26', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 27 : le fantôme gentil</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script27">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$voix.Rate = -3
+$host.UI.RawUI.BackgroundColor = "Black"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host "   Bouuuuh... je suis un fantôme..."
+$voix.Speak("Bouuuh. Je suis un fantôme.")
+foreach ($m in @("Je voulais te faire peur...", "Mais j'ai oublié comment...", "Tu veux un câlin ?")) {
+    Write-Host "   $m"
+    $voix.Speak($m)
+}
+$voix.Rate = 1
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script27', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 28 : le super-héros</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script28">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+try { $voix.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::Male) } catch { }
+$host.UI.RawUI.BackgroundColor = "DarkBlue"
+$host.UI.RawUI.ForegroundColor = "Yellow"
+Clear-Host
+Write-Host "   ALERTE : SUPER-BISCUIT EST ARRIVE !"
+$voix.Speak("Ne vous inquiétez pas. Super-Biscuit est là.")
+foreach ($m in @("Super-Biscuit sauve ton clavier", "Super-Biscuit sauve ta souris", "Super-Biscuit mange le méchant sandwich")) {
+    Write-Host "   $m"
+    $voix.Speak($m)
+}
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script28', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 29 : la licorne en téléchargement</h2>
+  <p class="duree">Environ 40 secondes</p>
+  <pre id="script29">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+$host.UI.RawUI.BackgroundColor = "DarkMagenta"
+Clear-Host
+$voix.Speak("Téléchargement d'une licorne en cours.")
+for ($p = 0; $p -le 100; $p += 10) {
+    Write-Host "   Téléchargement de la licorne : $p %"
+    Start-Sleep -Milliseconds 1000
+}
+Write-Host "   Erreur : la licorne est trop magique pour ton PC." -ForegroundColor Yellow
+$voix.Speak("Erreur. La licorne est trop magique pour votre ordinateur.")
+Start-Sleep -Seconds 2
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script29', this)">Copier le script</button>
+</div>
+
+<div class="prank">
+  <h2>Prank 30 : le Père Noël scanne l'ordinateur</h2>
+  <p class="duree">Environ 1 minute</p>
+  <pre id="script30">Add-Type -AssemblyName System.Speech
+$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$voix.Volume = 100
+try { $voix.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::Male) } catch { }
+$host.UI.RawUI.BackgroundColor = "DarkRed"
+$host.UI.RawUI.ForegroundColor = "White"
+Clear-Host
+Write-Host "   LE PERE NOEL SCANNE TON ORDINATEUR"
+$voix.Speak("Ho ho ho. Le Père Noël scanne votre ordinateur.")
+foreach ($m in @("Recherche de la liste des cadeaux...", "Vérification : as-tu été sage ?", "Comptage des rennes : 8 plus Rudolph", "Résultat : tu as été très sage")) {
+    Write-Host "   $m"
+    [console]::Beep(700, 200)
+    Start-Sleep -Seconds 4
+}
+$voix.Speak("Ho ho ho. Joyeux Noël !")
+$host.UI.RawUI.BackgroundColor = "DarkGreen"
+Clear-Host
+Write-Host "   PRANK DE RARES :)  Joyeux Noël !"
+$voix.Speak("Prank de Rares !")
+Start-Sleep -Seconds 3
+$host.UI.RawUI.BackgroundColor = "Black"
+Clear-Host</pre>
+  <button onclick="copier('script30', this)">Copier le script</button>
+</div>
