@@ -1812,36 +1812,4 @@ $voix.Speak("Prank de Rares !")
 Start-Sleep -Seconds 3
 $host.UI.RawUI.BackgroundColor = "Black"
 Clear-Host</pre>
-  <button onclick="copier('script44', this)">Copier le script</button>
-</div>
-
-<div class="prank">
-  <h2>Prank 45 : le sapin de Noël</h2>
-  <p class="duree">Environ 40 secondes</p>
-  <pre id="script45">Add-Type -AssemblyName System.Speech
-$voix = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$voix.Volume = 100
-$couleurs = @("DarkRed", "DarkGreen", "DarkBlue", "DarkYellow")
-$voix.Speak("Le sapin de Noël s'allume.")
-for ($i = 0; $i -lt 16; $i++) {
-    $host.UI.RawUI.BackgroundColor = $couleurs[$i % 4]
-    $host.UI.RawUI.ForegroundColor = "White"
-    Clear-Host
-    Write-Host ""
-    Write-Host "            *"
-    Write-Host "           ***"
-    Write-Host "          *****"
-    Write-Host "         *******"
-    Write-Host "            |"
-    [console]::Beep(400 + (($i % 4) * 100), 150)
-    Start-Sleep -Milliseconds 400
-}
-$host.UI.RawUI.BackgroundColor = "DarkGreen"
-Clear-Host
-Write-Host "   PRANK DE RARES :)  Joyeux Noël !"
-$voix.Speak("Prank de Rares ! Joyeux Noël !")
-Start-Sleep -Seconds 3
-$host.UI.RawUI.BackgroundColor = "Black"
-Clear-Host</pre>
-  <button onclick="copier('script45', this)">Copier le script</button>
-</div>
+ 
