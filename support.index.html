@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon site</title>
+  <title>Support</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,17 +15,17 @@
         <a href="support.html">Support</a>
       </div>
     </nav>
-    <h1>Bienvenue sur mon site</h1>
-    <p>Voici mon premier site internet.</p>
+    <h1>Support</h1>
+    <p>Une question, un bug à signaler ? Écris-nous.</p>
   </header>
   <main>
-    <h2>À propos</h2>
-    <p>Présente ici ton activité, ton projet ou ton entreprise.</p>
-    <button id="bouton">Clique ici</button>
+    <form action="https://formspree.io/f/xvkrkbyl" method="POST">
+      <p><input type="text" name="name" placeholder="Ton nom" required></p>
+      <p><input type="email" name="email" placeholder="Ton email" required></p>
+      <p><textarea name="message" placeholder="Ton message" rows="5" required></textarea></p>
+      <button type="submit">Envoyer</button>
+    </form>
   </main>
   <script src="script.js"></script>
 </body>
 </html>
-<div class="Formspree">
-  <p>support du site :</p>
-  <a href="https://formspree.io/f/xkjbobrj"> Appuie ici  </a>
