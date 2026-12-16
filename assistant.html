@@ -1,1 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <button id="menu-toggle">☰</button>
+      <div id="menu" class="menu-caché">
+        <a href="index.html">Accueil</a>
+        <a href="support.html">Support</a>
+        <a href="assistant.html">Assistant IA</a>
+      </div>
+    </nav>
+    <h1>Assistant IA</h1>
+    <p>Pose ta question sur le site.</p>
+  </header>
+  <main>
+    <div id="assistant">
+      <input type="text" id="question" placeholder="Pose ta question sur le site">
+      <button id="envoyer-question">Demander</button>
+      <p id="reponse"></p>
+    </div>
+  </main>
 
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("envoyer-question").addEventListener("click", async () => {
+      const question = document.getElementById("question").value;
+      const reponse = document.getElementById("reponse");
+      reponse.textContent = "Je réfléchis...";
+
+      try {
+        const res = await fetch("https://broken-base-34d5.raresd38-z.workers.dev", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+        reponse.textContent = data.reponse;
+      } catch (err) {
+        reponse.textContent = "Désolé, une erreur est survenue.";
+      }
+    });
+  </script>
+</body>
+</html>
