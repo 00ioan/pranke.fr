@@ -41,10 +41,10 @@
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: question })
+          body: JSON.stringify({ question: question })
         });
         const data = await res.json();
-        reponse.textContent = data.reply || data.message || "Désolé, je n'ai pas pu répondre.";
+        reponse.textContent = data.reponse || "Désolé, je n'ai pas pu répondre.";
       } catch (err) {
         reponse.textContent = "Désolé, je n'ai pas pu répondre.";
       }
